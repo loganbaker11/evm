@@ -1,12 +1,29 @@
 import { expect } from 'chai';
 import EVM from '../utils/evmtest';
 import { SELFDESTRUCT } from '../../src/codes';
-import Contract from '../utils/contract.class';
+import Contract from './utils/solc';
 
-describe('helloworld.sol', () => {
-    const contract = new Contract();
-    contract.loadFile('helloworld.sol');
-    const evm = new EVM(contract.bytecode());
+const CONTRACT = `
+pragma solidity 0.5.5;
+
+contract Contract {
+    event HelloWorld(string);
+
+    function () external {
+        emit HelloWorld("Hello, world!");
+    }
+}
+`;
+
+describe('contracts::helloworld', () => {
+    let contract: Contract;
+    let evm: EVM;
+
+    before(() => {
+        contract = new Contract();
+        contract.load('helloworld', CONTRACT);
+        evm = new EVM(contract.bytecode());
+    });
 
     it('should compile without errors', () => {
         expect(contract.valid(), contract.errors().join('\n')).to.be.true;
