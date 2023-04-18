@@ -1,8 +1,8 @@
 const { writeFileSync } = require('fs');
 const { utils } = require('ethers');
 
-const functions = require('../data/functions.json');
-const events = require('../data/events.json');
+const functions = require('./functions.json');
+const events = require('./events.json');
 
 /** @typedef {{ [hash: string]: string }} Hashes */
 
@@ -21,8 +21,8 @@ const reduce = (entries, replacer) =>
 const functionHashes = reduce(functions, s => s.substring(2, 10));
 const eventHashes = reduce(events, s => s.substring(2));
 
-writeFileSync('./data/functionHashes.json', JSON.stringify(functionHashes, null, 4));
-writeFileSync('./data/eventHashes.json', JSON.stringify(eventHashes, null, 4));
+writeFileSync('./selectors/functionHashes.json', JSON.stringify(functionHashes, null, 4));
+writeFileSync('./selectors/eventHashes.json', JSON.stringify(eventHashes, null, 4));
 
 writeFileSync('./src/selector/functionHashes.min.json', JSON.stringify(functionHashes));
 writeFileSync('./src/selector/eventHashes.min.json', JSON.stringify(eventHashes));
